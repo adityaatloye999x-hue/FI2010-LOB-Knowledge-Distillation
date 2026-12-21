@@ -7,6 +7,7 @@ This repository contains a reproducible research pipeline for comparing predicti
 - **Teacher A:** the approved three-seed optimization completed on Colab T4. The selected checkpoint is seed 123, epoch 8, with validation macro-F1 0.426873, accuracy 0.587007, and weighted F1 0.537238. The three-seed mean validation macro-F1 was 0.419607 (population SD 0.006758). See [`experiments/final_teacher_a/TEACHER_A_FINAL_STATUS.md`](experiments/final_teacher_a/TEACHER_A_FINAL_STATUS.md).
 - **Student S1:** completed using T=4, alpha=0.5, seed 42, and the saved Teacher A. The Student has 59,923 parameters (Teacher: 369,699), best validation macro-F1 0.350448, accuracy 0.417381, weighted F1 0.418062, and best epoch 11. See [`STUDENT_DISTILLATION_REPORT.md`](experiments/results/first_student_distillation/run_20261221T075601.178670Z/STUDENT_DISTILLATION_REPORT.md).
 - **Controlled Student ablation:** S0-S4 are complete with seed 42; S1 was reused without retraining. All five conditions retain 59,923 Student parameters. The best validation macro-F1 is S3 (T=4, alpha=0.2): 0.385609 at epoch 14, accuracy 0.464526, weighted F1 0.463360. It improves macro-F1 by 0.035586 over supervised S0 and retains 90.33% of Teacher A's macro-F1. These are single-seed exploratory findings, not statistically robust estimates. See [`STUDENT_ABLATION_REPORT.md`](experiments/results/student_ablation/STUDENT_ABLATION_REPORT.md) and the comparison plots in the same folder.
+- **ONNX deployment preparation:** Teacher A, S3 and supervised S0 were exported as FP32 opset-17 ONNX with dynamic batch-1 support. All graphs passed the ONNX checker and full exploratory validation equivalence checks; each achieved 100% class agreement and identical validation macro-F1/accuracy. No latency measurements have been made. See [`ONNX_DEPLOYMENT_REPORT.md`](experiments/deployment/ONNX_DEPLOYMENT_REPORT.md).
 - **Baselines and loader:** the FI-2010 loader, explicit-segment chronological sequence API, tabular baseline pipeline, configuration, and tests are implemented. Baseline experiments have not been executed as part of this status.
 
 The saved Teacher, Student, and S0 evaluation above is validation-only. CF2 test data has not been used by the Teacher and Student experiments. Do not interpret exploratory validation as official-test performance.
@@ -38,13 +39,14 @@ experiments/results/first_student_distillation/
                                   Student trainer and completed S1 report
 experiments/results/student_ablation/
                                   Resumable ablation runner and live local artifacts
+experiments/deployment/            Teacher and Student ONNX exports and verification
 scripts/                          Experiment entry points and GPU utilities
 tests/                            Loader and baseline tests
 ```
 
 ## Next milestones
 
-1. Review S3 as the provisional Student candidate, including the cuDNN runtime difference and the unresolved validation partition and horizon limitations.
-2. Confirm Student selection before freezing weights; no Student checkpoint has been frozen from this ablation yet.
-3. After review, proceed to ONNX export and C++ model-only benchmarks. Do not claim system-level HFT latency from inference-only measurements.
+1. Review the frozen S3 Student and ONNX equivalence results, including the cuDNN runtime difference and unresolved validation partition and horizon limitations.
+2. Proceed to C++ model-only inference benchmarks with recorded runtime, compiler, provider and batch settings.
+3. Keep model inference latency distinct from feature preparation, data movement and complete trading-system latency.
 

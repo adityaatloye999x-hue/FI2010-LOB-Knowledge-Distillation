@@ -1,0 +1,90 @@
+{
+  "cf2_test_data_accessed": false,
+  "validation_partition": "existing exploratory endpoint split; candidate segments are not verified stock/day boundaries",
+  "target_source_row": 145,
+  "target_horizon_mapping": "unresolved",
+  "backend": "PyTorch CPU vs ONNX Runtime CPUExecutionProvider",
+  "tolerances_predeclared": {
+    "logits_atol": 0.0001,
+    "logits_rtol": 0.0001,
+    "probabilities_atol": 1e-05,
+    "probabilities_rtol": 1e-05
+  },
+  "models": [
+    {
+      "model_id": "teacher_a_seed123_epoch8",
+      "validation_n": 15039,
+      "tolerances": {
+        "logits_atol": 0.0001,
+        "logits_rtol": 0.0001,
+        "probabilities_atol": 1e-05,
+        "probabilities_rtol": 1e-05
+      },
+      "logits_allclose": true,
+      "probabilities_allclose": true,
+      "maximum_absolute_logit_error": 6.4373016357421875e-06,
+      "mean_absolute_logit_error": 2.987799234688282e-07,
+      "maximum_absolute_probability_error": 1.4007091522216797e-06,
+      "mean_absolute_probability_error": 7.757343212233536e-08,
+      "prediction_agreement": 1.0,
+      "pytorch_macro_f1": 0.42687322226704844,
+      "onnx_macro_f1": 0.42687322226704844,
+      "pytorch_accuracy": 0.587007114834763,
+      "onnx_accuracy": 0.587007114834763,
+      "saved_validation_macro_f1": 0.42687322226704844,
+      "saved_validation_accuracy": 0.587007114834763,
+      "batch_1_supported": true,
+      "passed": true
+    },
+    {
+      "model_id": "student_s3_distilled",
+      "validation_n": 15039,
+      "tolerances": {
+        "logits_atol": 0.0001,
+        "logits_rtol": 0.0001,
+        "probabilities_atol": 1e-05,
+        "probabilities_rtol": 1e-05
+      },
+      "logits_allclose": true,
+      "probabilities_allclose": true,
+      "maximum_absolute_logit_error": 2.0116567611694336e-06,
+      "mean_absolute_logit_error": 2.0598785965830757e-07,
+      "maximum_absolute_probability_error": 7.152557373046875e-07,
+      "mean_absolute_probability_error": 5.789314272419688e-08,
+      "prediction_agreement": 1.0,
+      "pytorch_macro_f1": 0.3856092811491553,
+      "onnx_macro_f1": 0.3856092811491553,
+      "pytorch_accuracy": 0.46452556685949864,
+      "onnx_accuracy": 0.46452556685949864,
+      "saved_validation_macro_f1": 0.3856092811491553,
+      "saved_validation_accuracy": 0.46452556685949864,
+      "batch_1_supported": true,
+      "passed": true
+    },
+    {
+      "model_id": "student_s0_supervised",
+      "validation_n": 15039,
+      "tolerances": {
+        "logits_atol": 0.0001,
+        "logits_rtol": 0.0001,
+        "probabilities_atol": 1e-05,
+        "probabilities_rtol": 1e-05
+      },
+      "logits_allclose": true,
+      "probabilities_allclose": true,
+      "maximum_absolute_logit_error": 7.867813110351562e-06,
+      "mean_absolute_logit_error": 3.089135418576916e-07,
+      "maximum_absolute_probability_error": 2.4139881134033203e-06,
+      "mean_absolute_probability_error": 6.409447905753041e-08,
+      "prediction_agreement": 1.0,
+      "pytorch_macro_f1": 0.3500228787552771,
+      "onnx_macro_f1": 0.3500228787552771,
+      "pytorch_accuracy": 0.4258926790345103,
+      "onnx_accuracy": 0.4258926790345103,
+      "saved_validation_macro_f1": 0.3500228787552771,
+      "saved_validation_accuracy": 0.4258926790345103,
+      "batch_1_supported": true,
+      "passed": true
+    }
+  ]
+}

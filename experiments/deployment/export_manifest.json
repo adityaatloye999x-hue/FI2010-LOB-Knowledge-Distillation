@@ -1,0 +1,137 @@
+{
+  "format": "ONNX",
+  "opset": 17,
+  "precision": "FP32",
+  "cf2_test_data_accessed": false,
+  "models": [
+    {
+      "model_id": "teacher_a_seed123_epoch8",
+      "onnx_path": "experiments\\deployment\\models\\teacher_a_seed123_epoch8.onnx",
+      "onnx_sha256": "46fad82e8f2d71ff1e97a583fab2fa354c54471a4e50a988dbe5bc4faccf4db8",
+      "onnx_file_bytes": 1488372,
+      "checkpoint_path": "experiments\\results\\final_teacher_a_optimization_colab_20261215T050816Z\\frozen_teacher_a_seed123_epoch8\\teacher_a_best_checkpoint.pt",
+      "checkpoint_sha256": "97494e7c65fc3205b8b887ce86f6936262aa9ecd660673fe8aa0450d9cce659e",
+      "parameters": 369699,
+      "input": {
+        "name": "input",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          100,
+          40
+        ]
+      },
+      "output": {
+        "name": "logits",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          3
+        ]
+      },
+      "class_order": [
+        "Up",
+        "Stationary",
+        "Down"
+      ],
+      "validation_metrics": {
+        "macro_f1": 0.42687322226704844,
+        "accuracy": 0.587007114834763
+      },
+      "export": {
+        "opset": 17,
+        "dynamic_batch": true,
+        "model_mode": "eval",
+        "gradient_mode": "inference_mode",
+        "compatibility_rewrite": "export copy replaces AdaptiveAvgPool1d(10->5) with equivalent AvgPool1d(kernel=2,stride=2); probe logits asserted equal within 1e-7"
+      },
+      "onnx_checker": "passed"
+    },
+    {
+      "model_id": "student_s3_distilled",
+      "onnx_path": "experiments\\deployment\\models\\student_s3_distilled.onnx",
+      "onnx_sha256": "75c083dd60ef815578607ccccb9301a996000ea9c4a1d819460b53c67c6142ad",
+      "onnx_file_bytes": 246904,
+      "checkpoint_path": "experiments\\deployment\\frozen_student_s3\\student_s3_best.pt",
+      "checkpoint_sha256": "452d220b7960600a0f86ea938471c5b4869a7945a34baed50d1d7cbc212f9284",
+      "parameters": 59923,
+      "input": {
+        "name": "input",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          100,
+          40
+        ]
+      },
+      "output": {
+        "name": "logits",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          3
+        ]
+      },
+      "class_order": [
+        "Up",
+        "Stationary",
+        "Down"
+      ],
+      "validation_metrics": {
+        "macro_f1": 0.3856092811491553,
+        "accuracy": 0.46452556685949864
+      },
+      "export": {
+        "opset": 17,
+        "dynamic_batch": true,
+        "model_mode": "eval",
+        "gradient_mode": "inference_mode",
+        "compatibility_rewrite": "export copy replaces AdaptiveAvgPool1d(10->5) with equivalent AvgPool1d(kernel=2,stride=2); probe logits asserted equal within 1e-7"
+      },
+      "onnx_checker": "passed"
+    },
+    {
+      "model_id": "student_s0_supervised",
+      "onnx_path": "experiments\\deployment\\models\\student_s0_supervised.onnx",
+      "onnx_sha256": "e3c41b1b108a2b2f9f729ecafe65364cebad2951b8244cc0bcbe73259201d175",
+      "onnx_file_bytes": 246904,
+      "checkpoint_path": "experiments\\results\\student_ablation\\S0\\best_checkpoint.pt",
+      "checkpoint_sha256": "9022f25f363f88153c94c569d1f59527ff67a21c0b19b42b5b8704918b01ea69",
+      "parameters": 59923,
+      "input": {
+        "name": "input",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          100,
+          40
+        ]
+      },
+      "output": {
+        "name": "logits",
+        "dtype": "float32",
+        "shape": [
+          "batch",
+          3
+        ]
+      },
+      "class_order": [
+        "Up",
+        "Stationary",
+        "Down"
+      ],
+      "validation_metrics": {
+        "macro_f1": 0.3500228787552771,
+        "accuracy": 0.4258926790345103
+      },
+      "export": {
+        "opset": 17,
+        "dynamic_batch": true,
+        "model_mode": "eval",
+        "gradient_mode": "inference_mode",
+        "compatibility_rewrite": "export copy replaces AdaptiveAvgPool1d(10->5) with equivalent AvgPool1d(kernel=2,stride=2); probe logits asserted equal within 1e-7"
+      },
+      "onnx_checker": "passed"
+    }
+  ]
+}
