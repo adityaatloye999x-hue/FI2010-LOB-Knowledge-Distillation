@@ -39,6 +39,24 @@ def prepare_variant() -> Path:
             raise RuntimeError(f"Trainer source changed; missing expected fragment: {old}")
         text = text.replace(old, new, 1)
 
+    old_data_path = '    data_path = Path(full_config["data"]["path"])\n    split_config = full_config["split"]\n'
+    new_data_path = '''    data_path = Path(full_config["data"]["path"])
+    if not data_path.is_file():
+        candidates = [
+            PROJECT_ROOT / "kaggle_upload/dataset/Train_Dst_NoAuction_ZScore_CF_2.txt",
+            PROJECT_ROOT / "data/raw/Train_Dst_NoAuction_ZScore_CF_2.txt",
+        ]
+        matching = [candidate for candidate in candidates
+                    if candidate.is_file() and sha256_file(candidate) == EXPECTED_DATA_SHA256]
+        if len(matching) != 1:
+            raise FileNotFoundError("Could not find exactly one local training matrix matching the approved SHA-256")
+        data_path = matching[0]
+    split_config = full_config["split"]
+'''
+    if old_data_path not in text:
+        raise RuntimeError("Could not locate frozen Teacher dataset path block")
+    text = text.replace(old_data_path, new_data_path, 1)
+
     # Use identical Teacher construction/loading before Student initialization
     # for every variant so seed 42 produces the same Student initialization.
     # S0 skips every Teacher forward call and only verifies Teacher immutability.
@@ -57,9 +75,62 @@ def prepare_variant() -> Path:
     old_eval = '''    teacher_metrics, validation_labels, teacher_logits, teacher_probs = evaluate(teacher, val_loader, device)\n    teacher_metrics["parameter_count"] = int(teacher_params)\n    teacher_metrics["checkpoint_sha256"] = teacher_context["checkpoint_hash"]\n    np.savez_compressed(\n        run_dir / "teacher_validation_outputs.npz",\n        labels=validation_labels,\n        endpoints=prepared.validation.endpoints,\n        logits=teacher_logits,\n        probabilities=teacher_probs,\n        predictions=teacher_logits.argmax(axis=1).astype(np.int64),\n    )\n    write_json(run_dir / "teacher_metrics.json", teacher_metrics)\n\n'''
     new_eval = '''    if teacher is not None:\n        teacher_metrics, validation_labels, teacher_logits, teacher_probs = evaluate(teacher, val_loader, device)\n        teacher_metrics["parameter_count"] = int(teacher_params)\n        teacher_metrics["checkpoint_sha256"] = teacher_context["checkpoint_hash"]\n        np.savez_compressed(run_dir / "teacher_validation_outputs.npz", labels=validation_labels,\n                            endpoints=prepared.validation.endpoints, logits=teacher_logits,\n                            probabilities=teacher_probs, predictions=teacher_logits.argmax(axis=1).astype(np.int64))\n        write_json(run_dir / "teacher_metrics.json", teacher_metrics)\n    else:\n        cache_dir = PROJECT_ROOT / "experiments/results/first_student_distillation/run_20261221T075601.178670Z"\n        with np.load(cache_dir / "teacher_validation_outputs.npz", allow_pickle=False) as cached:\n            validation_labels = cached["labels"].copy()\n            if not np.array_equal(cached["endpoints"], prepared.validation.endpoints):\n                raise RuntimeError("Cached Teacher validation endpoints do not align")\n        teacher_metrics = dict(teacher_context["teacher_metrics"])\n        teacher_metrics["parameter_count"] = int(teacher_params)\n\n'''
     new_eval = new_eval.replace("if teacher is not None:", "if distill_config.alpha < 1.0:")
+    new_eval = new_eval.replace(
+        '            validation_labels = cached["labels"].copy()\n',
+        '            validation_labels = cached["labels"].copy()\n'
+        '            teacher_logits = cached["logits"].astype(np.float32, copy=True)\n'
+        '            teacher_probs = cached["probabilities"].astype(np.float32, copy=True)\n'
+        '            if teacher_logits.shape != (len(validation_labels), 3) or not np.isfinite(teacher_logits).all():\n'
+        '                raise RuntimeError("Cached Teacher validation logits are invalid")\n'
+        '            if teacher_probs.shape != teacher_logits.shape or not np.isfinite(teacher_probs).all():\n'
+        '                raise RuntimeError("Cached Teacher validation probabilities are invalid")\n',
+        1,
+    )
+    new_eval = new_eval.replace(
+        '        teacher_metrics = dict(teacher_context["teacher_metrics"])\n'
+        '        teacher_metrics["parameter_count"] = int(teacher_params)\n',
+        '        teacher_metrics = dict(teacher_context["teacher_metrics"])\n'
+        '        teacher_metrics.setdefault("accuracy", teacher_metrics.get("validation_accuracy"))\n'
+        '        teacher_metrics.setdefault("macro_f1", teacher_metrics.get("best_validation_macro_f1"))\n'
+        '        teacher_metrics.setdefault("cross_entropy_loss", teacher_metrics.get("validation_loss_at_selected_checkpoint"))\n'
+        '        if any(teacher_metrics.get(key) is None for key in ("accuracy", "macro_f1", "weighted_f1", "per_class")):\n'
+        '            raise RuntimeError("Frozen Teacher metrics are missing fields needed for the comparison")\n'
+        '        teacher_metrics["parameter_count"] = int(teacher_params)\n',
+        1,
+    )
     if old_eval not in text:
         raise RuntimeError("Could not locate trainer Teacher evaluation block")
     text = text.replace(old_eval, new_eval, 1)
+
+    resume_loop = '    for epoch in range(start_epoch, distill_config.maximum_epochs + 1):\n'
+    resumable_loop = (
+        '    epoch_range = (range(start_epoch, distill_config.maximum_epochs + 1)\n'
+        '                   if stale < distill_config.early_stopping_patience else ())\n'
+        '    for epoch in epoch_range:\n'
+    )
+    if resume_loop not in text:
+        raise RuntimeError("Could not locate trainer epoch loop for early-stop-safe resume")
+    text = text.replace(resume_loop, resumable_loop, 1)
+
+    old_final_save = '''    torch.save({\n        "student_state_dict": student.state_dict(), "epoch": history[-1]["epoch"],\n        "best_epoch": best_epoch, "best_validation_macro_f1": best_f1,\n        "teacher_checkpoint_sha256": teacher_context["checkpoint_hash"],\n    }, run_dir / "final_checkpoint.pt")\n'''
+    new_final_save = '''    final_checkpoint_path = run_dir / "final_checkpoint.pt"\n    final_checkpoint_payload = {\n        "student_state_dict": student.state_dict(), "epoch": history[-1]["epoch"],\n        "best_epoch": best_epoch, "best_validation_macro_f1": best_f1,\n        "teacher_checkpoint_sha256": teacher_context["checkpoint_hash"],\n    }\n    if final_checkpoint_path.is_file():\n        existing_final = torch.load(final_checkpoint_path, map_location="cpu", weights_only=False)\n        existing_state = existing_final.get("student_state_dict", {})\n        current_state = final_checkpoint_payload["student_state_dict"]\n        if (existing_final.get("best_epoch") != best_epoch\n                or existing_final.get("teacher_checkpoint_sha256") != teacher_context["checkpoint_hash"]\n                or existing_state.keys() != current_state.keys()\n                or any(not torch.equal(existing_state[name], current_state[name].detach().cpu()) for name in current_state)):\n            raise RuntimeError("Existing final checkpoint differs from the verified best checkpoint; refusing overwrite")\n    else:\n        torch.save(final_checkpoint_payload, final_checkpoint_path)\n'''
+    if old_final_save not in text:
+        raise RuntimeError("Could not locate final checkpoint save block")
+    text = text.replace(old_final_save, new_final_save, 1)
+
+    old_config_compare = '''        for key in ("teacher_architecture", "student_architecture", "distillation", "class_order", "source_hashes", "data", "partition"):
+            if saved.get(key) != full_run_config.get(key):
+                raise RuntimeError(f"Existing run configuration differs in {key}; refusing resume")
+'''
+    new_config_compare = '''        for key in ("teacher_architecture", "student_architecture", "distillation", "class_order", "source_hashes", "data", "partition"):
+            saved_value = json.dumps(saved.get(key), sort_keys=True)
+            current_value = json.dumps(full_run_config.get(key), sort_keys=True)
+            if saved_value != current_value:
+                raise RuntimeError(f"Existing run configuration differs in {key}; refusing resume")
+'''
+    if old_config_compare not in text:
+        raise RuntimeError("Could not locate resume configuration comparison block")
+    text = text.replace(old_config_compare, new_config_compare, 1)
 
     cache_code = '''    teacher_training_logits = None
     if teacher is not None:
@@ -222,18 +293,44 @@ def write_outputs(records: list[dict]) -> None:
     fig.tight_layout()
     fig.savefig(OUT / "per_class_recall_comparison.png", dpi=160)
     plt.close(fig)
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, (ax_metrics, ax_validation_loss) = plt.subplots(1, 2, figsize=(12, 4.5))
     for record in records:
         hist_path = Path(record["run_dir"]) / "training_history.csv"
         with hist_path.open(newline="", encoding="utf-8") as stream:
             history = list(csv.DictReader(stream))
-        ax.plot([int(item["epoch"]) for item in history],
-                [float(item["validation_macro_f1"]) for item in history], label=record["id"])
-    ax.set(title="Validation macro-F1 by epoch", xlabel="Epoch", ylabel="Macro-F1")
-    ax.legend()
+        epochs = [int(item["epoch"]) for item in history]
+        ax_metrics.plot(epochs, [float(item["train_macro_f1"]) for item in history],
+                        linestyle="--", alpha=0.75, label=f"{record['id']} train")
+        ax_metrics.plot(epochs, [float(item["validation_macro_f1"]) for item in history],
+                        label=f"{record['id']} validation")
+        ax_validation_loss.plot(epochs, [float(item["validation_loss"]) for item in history],
+                                label=record["id"])
+    ax_metrics.set(title="Training and validation macro-F1", xlabel="Epoch", ylabel="Macro-F1")
+    ax_metrics.legend(ncol=2, fontsize=8)
+    ax_validation_loss.set(title="Validation cross-entropy", xlabel="Epoch", ylabel="Loss")
+    ax_validation_loss.legend()
     fig.tight_layout()
     fig.savefig(OUT / "training_curves_comparison.png", dpi=160)
     plt.close(fig)
+
+    overfit_gaps = []
+    for record in records:
+        hist_path = Path(record["run_dir"]) / "training_history.csv"
+        with hist_path.open(newline="", encoding="utf-8") as stream:
+            history = list(csv.DictReader(stream))
+        selected = next(item for item in history if int(item["epoch"]) == record["metrics"]["best_epoch"])
+        gap = float(selected["train_macro_f1"]) - float(selected["validation_macro_f1"])
+        overfit_gaps.append(f"- **{record['id']}**: {gap:+.4f} training-minus-validation macro-F1 at its selected epoch.")
+
+    stationary_shares = []
+    for record in records:
+        matrix = record["metrics"]["confusion_matrix"]
+        total = sum(sum(int(value) for value in row) for row in matrix)
+        actual_share = sum(int(value) for value in matrix[1]) / total
+        predicted_share = sum(int(matrix[row][1]) for row in range(len(matrix))) / total
+        stationary_shares.append(
+            f"- **{record['id']}**: predicted Stationary {predicted_share:.2%}; actual Stationary {actual_share:.2%}."
+        )
 
     best = max(rows, key=lambda row: row["macro_f1"])
     lines = ["# FI-2010 Controlled Student Ablation", "", "## Results", "",
@@ -245,6 +342,9 @@ def write_outputs(records: list[dict]) -> None:
     for row in rows:
         lines.append(f"- **{row['experiment_id']}**: " + "; ".join(f"{cls} P/R/F1={row[f'{cls}_precision']:.4f}/{row[f'{cls}_recall']:.4f}/{row[f'{cls}_f1_score']:.4f}" for cls in ("Up", "Stationary", "Down")))
     lines += ["", "## Selection", "", f"The highest validation macro-F1 is **{best['experiment_id']}** ({best['macro_f1']:.6f}, epoch {best['best_epoch']}). This is a provisional single-seed checkpoint candidate; it does not establish generalization across seeds.", "",
+              "## Stationary prediction share", "", "Shares below are computed directly from each saved validation confusion matrix:", "", *stationary_shares, "",
+              "## Overfitting signal", "", "Training-minus-validation macro-F1 gaps at each selected epoch are descriptive only:", "", *overfit_gaps, "",
+              "## Runtime environment", "", "S0 used the local NVIDIA RTX 4060 Laptop GPU with PyTorch 2.14.1+cu130, CUDA 13.0, and cuDNN disabled. S2-S4 used the same GPU and software stack with cuDNN enabled by the runtime default. The completed S1 run did not persist its hardware/software environment, so it cannot be verified retrospectively. This backend difference is a runtime deviation; the Student architecture, seed, partition, optimizer, learning rate, batch size, loss convention, and selection procedure stayed fixed.", "",
               "## Controls and limitations", "", "- S1 reuses the existing completed T=4, alpha=0.5 run and is not retrained. S0 uses alpha=1 and the transformed trainer makes no Teacher forward calls; it retains Teacher file hash checks and reads cached validation labels/metrics only for alignment/reporting.",
               "- KD variants use the same frozen Teacher checkpoint, architecture, seed, preprocessing, endpoint split, optimizer and training schedule as the completed Student. Student parameter count remains 59,923.",
               "- The saved trainer uses unweighted cross-entropy and no scheduler. Those are the actual inherited settings; no class weights or scheduler were introduced because that would confound the requested alpha/temperature ablation.",
@@ -279,6 +379,8 @@ def main() -> None:
         status_path = run_dir / "experiment_status.json"
         if status_path.exists() and read_json(status_path).get("status") == "completed":
             records.append(completed_record(run_dir, exp_id, temperature, alpha))
+            manifest["experiments"][exp_id] = {"status": "completed", "run_dir": str(run_dir)}
+            manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
             continue
         if run_dir.exists() and not (run_dir / "latest_checkpoint.pt").is_file() and any(run_dir.iterdir()):
             stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")

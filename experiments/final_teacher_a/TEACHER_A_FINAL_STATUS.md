@@ -2,7 +2,7 @@
 
 **Status:** complete. The approved seeds 42, 123, and 2026 finished on the Colab Tesla T4. Persistent run status lists all three seeds as completed, and each seed folder has best, final, and latest checkpoints plus training history, validation outputs, classification report, confusion matrix, class distribution, and training curves.
 
-**Drive run:** `/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/final_teacher_a_optimization_colab_20261215T050816Z`
+**Drive run:** private Colab Drive path omitted; see the local experiment directory in the project tree
 
 ## Three-seed results
 
@@ -51,7 +51,7 @@ Selected **seed 123, epoch 8** because its validation macro-F1 (0.426873) is the
 
 Frozen Drive directory:
 
-`/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8`
+`experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8` (weights not published)
 
 It contains `teacher_a_best_checkpoint.pt`, `architecture_config.json`, `training_config.json`, the full `configuration.json`, `seed_metrics.json`, `classification_report.json`, and `freeze_manifest.json`. The frozen checkpoint SHA-256 is `97494e7c65fc3205b8b887ce86f6936262aa9ecd660673fe8aa0450d9cce659e`, and it matches the source checkpoint. Dataset SHA-256: `a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805`. Trainer source SHA-256: `93c26cfc8eb3e696a4d5a6317c2730e157c04b493f19eb5e9bd666695a6d945e`.
 

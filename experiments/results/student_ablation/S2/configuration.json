@@ -1,0 +1,101 @@
+{
+  "class_order": [
+    "Up",
+    "Stationary",
+    "Down"
+  ],
+  "data": {
+    "cf2_test_data_accessed": false,
+    "file_rows": 149,
+    "observations": 77909,
+    "path": "data/raw/Train_Dst_NoAuction_ZScore_CF_2.txt (local-only; file not published)",
+    "sha256": "a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805",
+    "target_horizon_mapping_verified": false,
+    "target_row_source_number": 145
+  },
+  "distillation": {
+    "alpha": 0.5,
+    "batch_size": 256,
+    "distillation_loss": "KLDivLoss(log_softmax(student/T), softmax(teacher/T), reduction=batchmean)",
+    "early_stopping_min_delta": 0.0001,
+    "early_stopping_patience": 5,
+    "ground_truth_loss": "unweighted CrossEntropyLoss on training labels only",
+    "learning_rate": 0.0003,
+    "maximum_epochs": 30,
+    "optimizer": "AdamW",
+    "scheduler": "none",
+    "seed": 42,
+    "temperature": 2.0,
+    "training_window_order": "chronological; DataLoader shuffle=False",
+    "weight_decay": 0.0005
+  },
+  "experiment": "First controlled FI-2010 Teacher A to Student distillation",
+  "feature_order": "per level: ask_price, ask_volume, bid_price, bid_volume; levels 1 through 10",
+  "input_layout": "(batch, 100, 40); ten LOB levels, four features per level",
+  "partition": {
+    "candidate_segment_starts_zero_based": [
+      0,
+      8533,
+      20973,
+      31860,
+      49291
+    ],
+    "candidate_segment_status": "inferred_candidates_not_verified_stock_day_boundaries",
+    "endpoint_purge_steps": 10,
+    "split_indices_file": "experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_split_indices.npz (not published)",
+    "teacher_run": "experiments/results/final_teacher_a_optimization_colab_20261215T050816Z",
+    "train_endpoints_exact_match": true,
+    "train_sequences": 61780,
+    "validation_endpoints_exact_match": true,
+    "validation_fraction_per_candidate_segment": 0.2,
+    "validation_labels_used_for_training_loss": false,
+    "validation_sequences": 15039
+  },
+  "preprocessing": "Existing Teacher A data loader and ZScore values; first 40 features; no new learned preprocessing",
+  "source_hashes": {
+    "dataset_sha256": "a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805",
+    "frozen_split_indices_sha256": "b5c17a3938ce8cecbb5237630f3bfed46bbefab385185acecdc8e96b1377b05e",
+    "student_training_source_sha256": "3fd0a4f43e314e69b8a0988c8880d8db435ce6d4085b7c55982bf013e480ae40",
+    "teacher_architecture_file_sha256": "fd0f5dacc70d4621547c6c3d45bd11c4e4a5be665c7cc99aeb7423281bd0b708",
+    "teacher_checkpoint_sha256": "97494e7c65fc3205b8b887ce86f6936262aa9ecd660673fe8aa0450d9cce659e",
+    "teacher_data_source_sha256": "4928fb6b0977d76f06cedcd995d5e5057d18ee575d61769b53e8ffdc3163f1c5",
+    "teacher_model_source_sha256": "dea5b99d318da7c8dae59e1ba57eb418a44ab751cfcc6117fe1c0d51e9d19f9e",
+    "teacher_trainer_source_sha256": "93c26cfc8eb3e696a4d5a6317c2730e157c04b493f19eb5e9bd666695a6d945e"
+  },
+  "status": "completed",
+  "student_architecture": {
+    "cnn_channels": [
+      16,
+      32
+    ],
+    "cnn_kernel_size": 3,
+    "dropout": 0.3,
+    "input_features": 40,
+    "lstm_hidden_size": 64,
+    "lstm_layers": 1,
+    "num_classes": 3,
+    "pooled_lob_levels": 5,
+    "sequence_length": 100
+  },
+  "student_parameter_count": 59923,
+  "student_weight_bytes_fp32": 239692,
+  "teacher_architecture": {
+    "architecture": "existing TeacherA CNN-LSTM; source is imported unchanged",
+    "cnn_channels": [
+      32,
+      64
+    ],
+    "cnn_kernel_size": 3,
+    "dropout": 0.3,
+    "expected_trainable_parameters": 369699,
+    "input_features": 40,
+    "lstm_hidden_size": 128,
+    "lstm_layers": 2,
+    "num_classes": 3,
+    "pooled_lob_levels": 5,
+    "sequence_length": 100
+  },
+  "teacher_checkpoint_path": "experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8/teacher_a_best_checkpoint.pt (not published)",
+  "teacher_frozen_directory": "experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8 (weights local-only)",
+  "teacher_parameter_count": 369699
+}

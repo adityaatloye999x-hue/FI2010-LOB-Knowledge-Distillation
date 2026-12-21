@@ -1,0 +1,11 @@
+{
+  "best_epoch": 10,
+  "best_validation_macro_f1": 0.3542253178383464,
+  "cf2_test_data_accessed": false,
+  "epochs_completed": 15,
+  "seed": 42,
+  "status": "completed",
+  "teacher_received_gradients": false,
+  "teacher_unchanged": true,
+  "training_seconds": 209.82550550001906
+}

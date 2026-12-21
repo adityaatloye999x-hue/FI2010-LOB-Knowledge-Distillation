@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "experiments": {
+    "S0": {
+      "status": "completed",
+      "run_dir": "experiments/results/student_ablation/S0"
+    },
+    "S2": {
+      "status": "completed",
+      "run_dir": "experiments/results/student_ablation/S2"
+    },
+    "S3": {
+      "status": "completed",
+      "run_dir": "experiments/results/student_ablation/S3"
+    },
+    "S4": {
+      "status": "completed",
+      "run_dir": "experiments/results/student_ablation/S4"
+    },
+    "S1": {
+      "status": "reused_completed",
+      "run_dir": "experiments/results/first_student_distillation/run_20261221T075601.178670Z"
+    }
+  },
+  "cf2_test_data_accessed": false
+}

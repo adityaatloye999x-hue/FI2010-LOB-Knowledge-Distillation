@@ -4,7 +4,7 @@
     "file_rows": 149,
     "model_features": 40,
     "observations": 77909,
-    "path": "/content/drive/MyDrive/Train_Dst_NoAuction_ZScore_CF_2.txt",
+    "path": "data/raw/Train_Dst_NoAuction_ZScore_CF_2.txt (local-only; file not published)",
     "sha256": "a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805",
     "target_horizon": null,
     "target_horizon_mapping_status": "unresolved",

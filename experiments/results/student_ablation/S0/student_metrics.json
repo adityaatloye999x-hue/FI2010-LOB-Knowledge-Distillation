@@ -1,0 +1,58 @@
+{
+  "accuracy": 0.4258926790345103,
+  "best_epoch": 13,
+  "cf2_test_data_accessed": false,
+  "class_order": [
+    "Up",
+    "Stationary",
+    "Down"
+  ],
+  "confusion_matrix": [
+    [
+      268,
+      1153,
+      1809
+    ],
+    [
+      161,
+      4092,
+      4553
+    ],
+    [
+      49,
+      909,
+      2045
+    ]
+  ],
+  "cross_entropy_loss": 1.2760729472349754,
+  "epochs_completed": 18,
+  "macro_f1": 0.3500228787552771,
+  "n_observations": 15039,
+  "parameter_count": 59923,
+  "per_class": {
+    "Down": {
+      "f1": 0.3584574934268186,
+      "precision": 0.24324967289163793,
+      "recall": 0.680985680985681,
+      "support": 3003
+    },
+    "Stationary": {
+      "f1": 0.5470588235294118,
+      "precision": 0.6649333766655834,
+      "recall": 0.4646831705655235,
+      "support": 8806
+    },
+    "Up": {
+      "f1": 0.14455231930960086,
+      "precision": 0.5606694560669456,
+      "recall": 0.08297213622291022,
+      "support": 3230
+    }
+  },
+  "seed": 42,
+  "teacher_checkpoint_sha256": "97494e7c65fc3205b8b887ce86f6936262aa9ecd660673fe8aa0450d9cce659e",
+  "teacher_parameter_count": 369699,
+  "trainable_weight_bytes_fp32": 239692,
+  "training_seconds": 26836.16170419997,
+  "weighted_f1": 0.42295045176745444
+}

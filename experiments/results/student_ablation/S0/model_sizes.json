@@ -1,0 +1,11 @@
+{
+  "student_best_checkpoint_file_bytes": 248631,
+  "student_final_checkpoint_file_bytes": 247761,
+  "student_float32_weight_bytes": 239692,
+  "student_parameter_count": 59923,
+  "student_teacher_float32_weight_ratio": 0.16208591313473933,
+  "student_teacher_parameter_ratio": 0.16208591313473933,
+  "teacher_float32_weight_bytes": 1478796,
+  "teacher_frozen_checkpoint_file_bytes": 1492141,
+  "teacher_parameter_count": 369699
+}

@@ -1,0 +1,161 @@
+{
+  "cf2_test_data_accessed": false,
+  "class_recall_differences_student_minus_teacher": {
+    "Down": 0.364968364968365,
+    "Stationary": -0.3830342947990007,
+    "Up": -0.04520123839009288
+  },
+  "differences_student_minus_teacher": {
+    "accuracy": -0.1611144358002527,
+    "macro_f1": -0.07685034351177134,
+    "weighted_f1": -0.11428718923064313
+  },
+  "macro_f1_retention": 0.8199691629668577,
+  "parameter_reduction_fraction": 0.8379140868652607,
+  "student": {
+    "accuracy": 0.4258926790345103,
+    "best_epoch": 13,
+    "cf2_test_data_accessed": false,
+    "class_order": [
+      "Up",
+      "Stationary",
+      "Down"
+    ],
+    "confusion_matrix": [
+      [
+        268,
+        1153,
+        1809
+      ],
+      [
+        161,
+        4092,
+        4553
+      ],
+      [
+        49,
+        909,
+        2045
+      ]
+    ],
+    "cross_entropy_loss": 1.2760729472349754,
+    "epochs_completed": 18,
+    "macro_f1": 0.3500228787552771,
+    "n_observations": 15039,
+    "parameter_count": 59923,
+    "per_class": {
+      "Down": {
+        "f1": 0.3584574934268186,
+        "precision": 0.24324967289163793,
+        "recall": 0.680985680985681,
+        "support": 3003
+      },
+      "Stationary": {
+        "f1": 0.5470588235294118,
+        "precision": 0.6649333766655834,
+        "recall": 0.4646831705655235,
+        "support": 8806
+      },
+      "Up": {
+        "f1": 0.14455231930960086,
+        "precision": 0.5606694560669456,
+        "recall": 0.08297213622291022,
+        "support": 3230
+      }
+    },
+    "seed": 42,
+    "teacher_checkpoint_sha256": "97494e7c65fc3205b8b887ce86f6936262aa9ecd660673fe8aa0450d9cce659e",
+    "teacher_parameter_count": 369699,
+    "trainable_weight_bytes_fp32": 239692,
+    "training_seconds": 26836.16170419997,
+    "weighted_f1": 0.42295045176745444
+  },
+  "student_teacher_model_weight_size_ratio": 0.16208591313473933,
+  "student_teacher_parameter_ratio": 0.16208591313473933,
+  "teacher": {
+    "accuracy": 0.587007114834763,
+    "actual_class_distribution": {
+      "Down": 3003,
+      "Stationary": 8806,
+      "Up": 3230
+    },
+    "best_epoch": 8,
+    "best_validation_macro_f1": 0.42687322226704844,
+    "cf2_test_data_accessed": false,
+    "checkpoint_files": {
+      "best": "best_checkpoint.pt",
+      "final": "final_checkpoint.pt",
+      "latest": "latest_checkpoint.pt"
+    },
+    "class_recalls": {
+      "Down": 0.31601731601731603,
+      "Stationary": 0.8477174653645242,
+      "Up": 0.1281733746130031
+    },
+    "class_weights_training_only": [
+      1.1652077436447144,
+      0.6513726711273193,
+      1.1834195852279663
+    ],
+    "confusion_matrix_actual_rows_predicted_columns": [
+      [
+        414,
+        2473,
+        343
+      ],
+      [
+        222,
+        7465,
+        1119
+      ],
+      [
+        103,
+        1951,
+        949
+      ]
+    ],
+    "cross_entropy_loss": 0.9515505975069094,
+    "epochs_completed": 13,
+    "macro_f1": 0.42687322226704844,
+    "parameter_count": 369699,
+    "per_class": {
+      "Down": {
+        "f1": 0.3505725895825637,
+        "precision": 0.3936126088759851,
+        "recall": 0.31601731601731603,
+        "support": 3003
+      },
+      "Stationary": {
+        "f1": 0.7214302971732303,
+        "precision": 0.6278913281184288,
+        "recall": 0.8477174653645242,
+        "support": 8806
+      },
+      "Up": {
+        "f1": 0.20861678004535147,
+        "precision": 0.5602165087956699,
+        "recall": 0.1281733746130031,
+        "support": 3230
+      }
+    },
+    "predicted_class_distribution": {
+      "Down": 2411,
+      "Stationary": 11889,
+      "Up": 739
+    },
+    "seed": 123,
+    "segment_status": "inferred_candidates_not_verified_stock_day_boundaries",
+    "status": "completed",
+    "target_horizon_mapping_verified": false,
+    "total_training_seconds": 6436.389199055,
+    "train_macro_f1_at_best_epoch": 0.5914030320412745,
+    "train_validation_macro_f1_gap_at_best_epoch": 0.1645298097742261,
+    "trainable_weight_bytes_fp32": 1478796,
+    "validation_accuracy": 0.587007114834763,
+    "validation_loss_at_selected_checkpoint": 0.9515505975069094,
+    "validation_outputs_file": "validation_outputs.npz",
+    "weighted_f1": 0.5372376409980976
+  },
+  "validation_endpoints_identical": true,
+  "validation_examples_identical": true
+}

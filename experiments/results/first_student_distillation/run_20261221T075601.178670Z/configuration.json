@@ -8,7 +8,7 @@
     "cf2_test_data_accessed": false,
     "file_rows": 149,
     "observations": 77909,
-    "path": "/content/drive/MyDrive/Train_Dst_NoAuction_ZScore_CF_2.txt",
+    "path": "data/raw/Train_Dst_NoAuction_ZScore_CF_2.txt (local-only; file not published)",
     "sha256": "a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805",
     "target_horizon_mapping_verified": false,
     "target_row_source_number": 145
@@ -42,8 +42,8 @@
     ],
     "candidate_segment_status": "inferred_candidates_not_verified_stock_day_boundaries",
     "endpoint_purge_steps": 10,
-    "split_indices_file": "/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_split_indices.npz",
-    "teacher_run": "/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/final_teacher_a_optimization_colab_20261215T050816Z",
+    "split_indices_file": "experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_split_indices.npz (not published)",
+    "teacher_run": "experiments/results/final_teacher_a_optimization_colab_20261215T050816Z",
     "train_endpoints_exact_match": true,
     "train_sequences": 61780,
     "validation_endpoints_exact_match": true,
@@ -95,7 +95,7 @@
     "pooled_lob_levels": 5,
     "sequence_length": 100
   },
-  "teacher_checkpoint_path": "/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8/teacher_a_best_checkpoint.pt",
-  "teacher_frozen_directory": "/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8",
+  "teacher_checkpoint_path": "experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8/teacher_a_best_checkpoint.pt (not published)",
+  "teacher_frozen_directory": "experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8 (weights not published)",
   "teacher_parameter_count": 369699
 }

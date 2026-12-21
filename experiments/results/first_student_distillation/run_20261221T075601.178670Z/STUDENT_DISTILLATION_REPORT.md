@@ -29,7 +29,7 @@ Macro-F1 retention relative to Teacher A: **82.1%**.
 ## Distillation and run artifacts
 
 Temperature T=4.0; alpha=0.5. The implementation uses `KLDivLoss(log_softmax(student/T), softmax(teacher/T), reduction='batchmean')`, multiplied by `(1-alpha) * T^2`, plus `alpha * CrossEntropyLoss(student, training_labels)`. Teacher inference is in eval mode under inference mode, and the Teacher state is checked bitwise before and after training.
-Best epoch: 11; epochs completed: 16; training duration: 234.61 s. Best checkpoint: `/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/first_student_distillation/run_20261221T075601.178670Z/best_checkpoint.pt`.
+Best epoch: 11; epochs completed: 16; training duration: 234.61 s. Best checkpoint: local-only checkpoint (not published).
 See `configuration.json`, `training_history.csv`, `validation_outputs.npz`, `classification_report.json`, `confusion_matrix.csv`, `student_metrics.json`, `teacher_metrics.json`, `comparison.json`, and `model_sizes.json` for traceable results.
 
 No inference speedup is claimed; ONNX and C++ benchmarking are out of scope for this experiment.

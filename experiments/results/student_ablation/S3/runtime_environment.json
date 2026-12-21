@@ -1,0 +1,10 @@
+{
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch_version": "2.14.1+cu130",
+  "torch_cuda_version": "13.0",
+  "python_version": "3.14.3",
+  "cf2_test_data_accessed": false,
+  "cudnn_enabled": true,
+  "runtime_source": "same local CUDA virtual environment; ablation trainer left cuDNN at its enabled default"
+}
