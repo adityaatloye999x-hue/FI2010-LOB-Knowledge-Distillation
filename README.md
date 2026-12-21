@@ -1,0 +1,52 @@
+# FI-2010 Limit Order Book Research
+
+This repository contains a reproducible research pipeline for comparing prediction quality of a DeepLOB-style Teacher and compact Students on FI-2010, with knowledge distillation and model-only latency work planned as separate stages. Model inference latency is not equivalent to full trading-system latency.
+
+## Verified research status
+
+- **Teacher A:** the approved three-seed optimization completed on Colab T4. The selected checkpoint is seed 123, epoch 8, with validation macro-F1 0.426873, accuracy 0.587007, and weighted F1 0.537238. The three-seed mean validation macro-F1 was 0.419607 (population SD 0.006758). See [`experiments/final_teacher_a/TEACHER_A_FINAL_STATUS.md`](experiments/final_teacher_a/TEACHER_A_FINAL_STATUS.md).
+- **Student S1:** completed using T=4, alpha=0.5, seed 42, and the saved Teacher A. The Student has 59,923 parameters (Teacher: 369,699), best validation macro-F1 0.350448, accuracy 0.417381, weighted F1 0.418062, and best epoch 11. See [`STUDENT_DISTILLATION_REPORT.md`](experiments/results/first_student_distillation/run_20261221T075601.178670Z/STUDENT_DISTILLATION_REPORT.md).
+- **Controlled ablation:** the resumable S0/S2/S3/S4 runner and S1 reuse path are implemented. S0 is currently running locally on an NVIDIA RTX 4060 Laptop GPU. The last verified saved state was epoch 9, with best validation macro-F1 0.337674. Training was still in progress at that checkpoint; this is partial progress, not a completed S0 result. S2-S4 and the aggregate ablation report are pending.
+- **Baselines and loader:** the FI-2010 loader, explicit-segment chronological sequence API, tabular baseline pipeline, configuration, and tests are implemented. Baseline experiments have not been executed as part of this status.
+
+The saved Teacher, Student, and S0 evaluation above is validation-only. CF2 test data has not been used by the Teacher and Student experiments. Do not interpret exploratory validation as official-test performance.
+
+## Models and locked Student setup
+
+Teacher A is the existing CNN-LSTM with 369,699 parameters. Student A uses the compact CNN-LSTM with convolution channels (16, 32), one 64-unit LSTM layer, and 59,923 parameters. The Student consumes 100 time steps and 40 input features. Its supervised and KD experiments share seed 42, the audited endpoint partition, AdamW (learning rate 0.0003, weight decay 0.0005), batch size 256, maximum 30 epochs, early-stopping patience 5, and chronological window order.
+
+The completed S1 loss uses `alpha * CE + (1-alpha) * T^2 * KL`, with unweighted cross-entropy, T=4, alpha=0.5, and no scheduler. The planned ablations change only alpha and/or temperature. The runner records CUDA runtime and uses resumable latest checkpoints; the Teacher checkpoint hash and cached training-logit endpoint/hash alignment are verified before reuse.
+
+## Dataset and research limitations
+
+The source matrix has 149 rows: 144 input-feature rows and five target rows. Each column is one observation. Raw labels 1, 2, and 3 are encoded as 0, 1, and 2. The audited train matrix has 77,909 observations and SHA-256 `a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805`.
+
+For Teacher A and Student work, target source row 145 was used; its mapping to a named prediction horizon is unresolved. The exploratory validation partition uses inferred candidate segment starts, not verified stock/day boundaries. No day-aware validation claim is made. Validation was used for checkpoint selection; no threshold tuning is performed. The Student ablation is a single-seed comparison and cannot support statistically robust claims. The supplied ZScore statistics provenance and exact feature ordering remain research metadata to document carefully.
+
+## Reproducibility and artifact policy
+
+See [`docs/reproducibility.md`](docs/reproducibility.md) for source hashes, saved settings, run commands, and artifact checks. Dataset files, virtual environments, caches, checkpoints, predictions, and temporary downloads are local-only and ignored by Git. Small source, configuration, metrics, and reports may be committed. Do not add CF2 test data, raw datasets, credentials, or incomplete checkpoints.
+
+## Project layout
+
+```text
+baseline_pipeline/                Tabular baseline implementation
+configs/                          Baseline configuration
+docs/                             Dataset and reproducibility notes
+experiments/final_teacher_a/      Teacher trainer and Colab notebook
+experiments/results/first_student_distillation/
+                                  Student trainer and completed S1 report
+experiments/results/student_ablation/
+                                  Resumable ablation runner and live local artifacts
+scripts/                          Experiment entry points and GPU utilities
+tests/                            Loader and baseline tests
+```
+
+## Next milestones
+
+1. Finish S0 and verify its persistent artifacts.
+2. Run S2, S3, and S4 once each, reusing S1 and verified frozen-Teacher logits.
+3. Generate and review `STUDENT_ABLATION_REPORT.md` and comparison plots from completed artifacts.
+4. Freeze the best Student candidate only after the controlled comparison is complete.
+5. Separately review Student quality, then begin ONNX export and C++ model-only benchmarks. Do not claim system-level HFT latency from inference-only measurements.
+

@@ -1,0 +1,16 @@
+{
+  "architecture": "existing TeacherA CNN-LSTM; source is imported unchanged",
+  "cnn_channels": [
+    32,
+    64
+  ],
+  "cnn_kernel_size": 3,
+  "dropout": 0.3,
+  "expected_trainable_parameters": 369699,
+  "input_features": 40,
+  "lstm_hidden_size": 128,
+  "lstm_layers": 2,
+  "num_classes": 3,
+  "pooled_lob_levels": 5,
+  "sequence_length": 100
+}

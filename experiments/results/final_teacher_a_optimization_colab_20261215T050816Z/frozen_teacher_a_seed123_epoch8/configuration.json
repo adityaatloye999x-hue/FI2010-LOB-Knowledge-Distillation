@@ -1,0 +1,105 @@
+{
+  "data": {
+    "cf2_test_data_accessed": false,
+    "file_rows": 149,
+    "model_features": 40,
+    "observations": 77909,
+    "path": "/content/drive/MyDrive/Train_Dst_NoAuction_ZScore_CF_2.txt",
+    "sha256": "a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805",
+    "target_horizon": null,
+    "target_horizon_mapping_status": "unresolved",
+    "target_row_source_number": 145
+  },
+  "data_loader": {
+    "cuda_transfer_non_blocking": false,
+    "memory_note": "single-process loading with pageable CPU batches; releases batch references after each update",
+    "pin_memory": false,
+    "workers": 0
+  },
+  "experiment": "Final controlled exploratory Teacher A optimization",
+  "experiment_scope": "exploratory CF2 training/validation partition; not a verified stock/day-aware benchmark",
+  "hardware": {
+    "gpu": "Tesla T4",
+    "gpu_total_memory_bytes": 15637086208
+  },
+  "model": {
+    "architecture": "existing TeacherA CNN-LSTM; source is imported unchanged",
+    "cnn_channels": [
+      32,
+      64
+    ],
+    "cnn_kernel_size": 3,
+    "dropout": 0.3,
+    "expected_trainable_parameters": 369699,
+    "input_features": 40,
+    "lstm_hidden_size": 128,
+    "lstm_layers": 2,
+    "num_classes": 3,
+    "pooled_lob_levels": 5,
+    "sequence_length": 100
+  },
+  "resource_guard": {
+    "action": "stop after saving the latest epoch checkpoint if limits remain exceeded across two 15-second rechecks",
+    "minimum_available_ram_bytes": 1073741824,
+    "minimum_commit_available_bytes": 268435456,
+    "minimum_free_gpu_bytes": 1073741824,
+    "recheck_interval_seconds": 15,
+    "rechecks": 2
+  },
+  "seed": 123,
+  "software": {
+    "numpy": "2.4.6",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0"
+  },
+  "split": {
+    "candidate_segment_starts_zero_based": [
+      0,
+      8533,
+      20973,
+      31860,
+      49291
+    ],
+    "candidate_segment_status": "inferred_candidates_not_verified_stock_day_boundaries",
+    "endpoint_purge_steps": 10,
+    "same_frozen_indices_for_all_seeds": true,
+    "sequence_length": 100,
+    "train_sequences": 61780,
+    "validation_fraction_per_candidate_segment": 0.2,
+    "validation_sequences": 15039
+  },
+  "training": {
+    "batch_size": 256,
+    "checkpoint_selection": "highest validation macro-F1; validation loss is secondary diagnostic",
+    "class_weight_formula": "raw_c=sqrt(N/(K*n_c)); weights=raw/mean(raw)",
+    "cudnn_enabled": false,
+    "device": "cuda",
+    "early_stopping": {
+      "min_delta": 0.0001,
+      "monitor": "validation_macro_f1",
+      "patience": 5
+    },
+    "gradient_clipping": {
+      "max_norm": 1.0,
+      "method": "global L2 norm"
+    },
+    "learning_rate": 0.0003,
+    "loss": "weighted CrossEntropyLoss; sqrt inverse-frequency class weights from training labels only",
+    "maximum_epochs": 30,
+    "optimizer": "AdamW",
+    "scheduler": {
+      "factor": 0.5,
+      "min_lr": 1e-06,
+      "mode": "min",
+      "monitor": "validation_loss",
+      "patience": 2,
+      "threshold": 0.0001,
+      "threshold_mode": "rel",
+      "type": "ReduceLROnPlateau"
+    },
+    "shuffle_training_windows": false,
+    "validation_loss": "unweighted CrossEntropyLoss",
+    "weight_decay": 0.0005
+  }
+}

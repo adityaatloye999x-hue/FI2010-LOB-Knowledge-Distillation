@@ -1,0 +1,80 @@
+{
+  "actual_class_distribution": {
+    "Down": 3003,
+    "Stationary": 8806,
+    "Up": 3230
+  },
+  "best_epoch": 8,
+  "best_validation_macro_f1": 0.42687322226704844,
+  "cf2_test_data_accessed": false,
+  "checkpoint_files": {
+    "best": "best_checkpoint.pt",
+    "final": "final_checkpoint.pt",
+    "latest": "latest_checkpoint.pt"
+  },
+  "class_recalls": {
+    "Down": 0.31601731601731603,
+    "Stationary": 0.8477174653645242,
+    "Up": 0.1281733746130031
+  },
+  "class_weights_training_only": [
+    1.1652077436447144,
+    0.6513726711273193,
+    1.1834195852279663
+  ],
+  "confusion_matrix_actual_rows_predicted_columns": [
+    [
+      414,
+      2473,
+      343
+    ],
+    [
+      222,
+      7465,
+      1119
+    ],
+    [
+      103,
+      1951,
+      949
+    ]
+  ],
+  "epochs_completed": 13,
+  "parameter_count": 369699,
+  "per_class": {
+    "Down": {
+      "f1": 0.3505725895825637,
+      "precision": 0.3936126088759851,
+      "recall": 0.31601731601731603,
+      "support": 3003
+    },
+    "Stationary": {
+      "f1": 0.7214302971732303,
+      "precision": 0.6278913281184288,
+      "recall": 0.8477174653645242,
+      "support": 8806
+    },
+    "Up": {
+      "f1": 0.20861678004535147,
+      "precision": 0.5602165087956699,
+      "recall": 0.1281733746130031,
+      "support": 3230
+    }
+  },
+  "predicted_class_distribution": {
+    "Down": 2411,
+    "Stationary": 11889,
+    "Up": 739
+  },
+  "seed": 123,
+  "segment_status": "inferred_candidates_not_verified_stock_day_boundaries",
+  "status": "completed",
+  "target_horizon_mapping_verified": false,
+  "total_training_seconds": 6436.389199055,
+  "train_macro_f1_at_best_epoch": 0.5914030320412745,
+  "train_validation_macro_f1_gap_at_best_epoch": 0.1645298097742261,
+  "validation_accuracy": 0.587007114834763,
+  "validation_loss_at_selected_checkpoint": 0.9515505975069094,
+  "validation_outputs_file": "validation_outputs.npz",
+  "weighted_f1": 0.5372376409980976
+}

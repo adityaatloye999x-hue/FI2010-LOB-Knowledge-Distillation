@@ -1,0 +1,82 @@
+# Dataset archives and local dataset copies
+/FI-2010.zip
+/Extracteed/
+/FI2010_sample/*.txt
+/data/raw/
+/data/processed/
+/data/cache/
+/kaggle_upload/
+**/Train_Dst_NoAuction_ZScore_CF_2.txt
+**/Test_Dst_NoAuction_ZScore_CF_2.txt
+**/NoAuction_Zscore_Training/
+**/NoAuction_Zscore_Testing/
+
+# Unrelated local installer/runtime artifacts
+/ChatGPT Installer.exe
+/Microsoft.Services.Store.winmd
+
+# Python environments and bytecode
+/.venv/
+/.venv_teacher_a_cuda/
+/.matplotlib_cache/
+/.cache/
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+/.ipynb_checkpoints/
+/.kaggle_cli_temp/
+/kaggle_smoke_test/
+/venv/
+/env/
+/ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Model weights and exported model binaries
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+*.pb
+*.joblib
+*.npy
+*.npz
+*.zip
+*.bin
+*.log
+
+# Generated experiment outputs (keep configs and source scripts trackable)
+/checkpoints/
+/logs/
+/runs/
+/outputs/
+/experiments/runs/
+/experiments/outputs/
+/experiments/checkpoints/
+/experiments/logs/
+/results/
+
+# Temporary, partial, and incomplete downloads
+*.tmp
+*.temp
+*.part
+*.partial
+*.crdownload
+~$*
+
+# Local environment settings, credentials, and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+kaggle.json
+token.json
+*.token

@@ -1,0 +1,130 @@
+{
+  "cf2_test_data_accessed": false,
+  "class_recall_differences_student_minus_teacher": {
+    "Down": 0.4012654012654013,
+    "Stationary": -0.4134680899386782,
+    "Up": -0.035603715170278646
+  },
+  "differences_student_minus_teacher": {
+    "accuracy": -0.16962564000265978,
+    "macro_f1": -0.0764249453019451,
+    "weighted_f1": -0.11917559050575077
+  },
+  "macro_f1_retention": 0.8209657075792535,
+  "parameter_reduction_fraction": 0.8379140868652607,
+  "student": {
+    "accuracy": 0.4173814748321032,
+    "best_epoch": 11,
+    "cf2_test_data_accessed": false,
+    "class_order": [
+      "Up",
+      "Stationary",
+      "Down"
+    ],
+    "confusion_matrix": [
+      [
+        299,
+        924,
+        2007
+      ],
+      [
+        229,
+        3824,
+        4753
+      ],
+      [
+        61,
+        788,
+        2154
+      ]
+    ],
+    "cross_entropy_loss": 1.1434887568282752,
+    "epochs_completed": 16,
+    "macro_f1": 0.35044827696510333,
+    "n_observations": 15039,
+    "parameter_count": 59923,
+    "per_class": {
+      "Down": {
+        "f1": 0.361500377611815,
+        "precision": 0.24164236033206193,
+        "recall": 0.7172827172827173,
+        "support": 3003
+      },
+      "Stationary": {
+        "f1": 0.5332589596987868,
+        "precision": 0.6907514450867052,
+        "recall": 0.434249375425846,
+        "support": 8806
+      },
+      "Up": {
+        "f1": 0.15658549358470805,
+        "precision": 0.5076400679117148,
+        "recall": 0.09256965944272445,
+        "support": 3230
+      }
+    },
+    "seed": 42,
+    "teacher_checkpoint_sha256": "97494e7c65fc3205b8b887ce86f6936262aa9ecd660673fe8aa0450d9cce659e",
+    "teacher_parameter_count": 369699,
+    "trainable_weight_bytes_fp32": 239692,
+    "training_seconds": 234.60950925399993,
+    "weighted_f1": 0.4180620504923468
+  },
+  "student_teacher_model_weight_size_ratio": 0.16208591313473933,
+  "student_teacher_parameter_ratio": 0.16208591313473933,
+  "teacher": {
+    "accuracy": 0.587007114834763,
+    "cf2_test_data_accessed": false,
+    "checkpoint_sha256": "97494e7c65fc3205b8b887ce86f6936262aa9ecd660673fe8aa0450d9cce659e",
+    "class_order": [
+      "Up",
+      "Stationary",
+      "Down"
+    ],
+    "confusion_matrix": [
+      [
+        414,
+        2473,
+        343
+      ],
+      [
+        222,
+        7465,
+        1119
+      ],
+      [
+        103,
+        1951,
+        949
+      ]
+    ],
+    "cross_entropy_loss": 0.9515507046993572,
+    "macro_f1": 0.42687322226704844,
+    "n_observations": 15039,
+    "parameter_count": 369699,
+    "per_class": {
+      "Down": {
+        "f1": 0.3505725895825637,
+        "precision": 0.3936126088759851,
+        "recall": 0.31601731601731603,
+        "support": 3003
+      },
+      "Stationary": {
+        "f1": 0.7214302971732303,
+        "precision": 0.6278913281184288,
+        "recall": 0.8477174653645242,
+        "support": 8806
+      },
+      "Up": {
+        "f1": 0.20861678004535147,
+        "precision": 0.5602165087956699,
+        "recall": 0.1281733746130031,
+        "support": 3230
+      }
+    },
+    "trainable_weight_bytes_fp32": 1478796,
+    "weighted_f1": 0.5372376409980976
+  },
+  "validation_endpoints_identical": true,
+  "validation_examples_identical": true
+}

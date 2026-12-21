@@ -1,0 +1,6 @@
+# Direct runtime dependencies. Versions are intentionally not pinned: none have
+# been installed and tested in this project environment yet.
+numpy
+scikit-learn
+lightgbm
+joblib

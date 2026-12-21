@@ -1,0 +1,52 @@
+{
+  "experiment_name": "exploratory_candidate_segments_teacher_a",
+  "data": {
+    "training_path": "Extracteed/BenchmarkDatasets/NoAuction/1.NoAuction_Zscore/NoAuction_Zscore_Training/Train_Dst_NoAuction_ZScore_CF_2.txt",
+    "expected_sha256": "a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805",
+    "expected_rows": 149,
+    "expected_observations": 77909,
+    "feature_count": 40,
+    "target_row": 145,
+    "conservative_label_purge_steps": 10,
+    "label_purge_policy": "Apply the same fixed 10-step endpoint purge to all five label rows; this does not verify row-to-horizon mapping.",
+    "candidate_segment_starts_zero_based": [0, 8533, 20973, 31860, 49291],
+    "candidate_offsets_source": "NoAuction DecPre CF_2 training candidate analysis; zero-based first-observation-after-transition starts 8,533, 20,973, 31,860, and 49,291. The five label rows were verified identical across the local DecPre and ZScore CF_2 training files; segment identity remains inferred.",
+    "candidate_offsets_source_sha256": "07dc8940b76df7f7fe82f6301b8510bc78ad385930defb212a6a75aaabe8842a",
+    "segment_status": "inferred_candidates_not_verified_stock_day_boundaries",
+    "normalization": "supplied ZScore; no additional normalization"
+  },
+  "split": {
+    "validation_fraction_per_candidate_segment": 0.2,
+    "split_unit": "raw_observations_before_sequence_construction",
+    "training_validation_raw_observation_overlap": false
+  },
+  "model": {
+    "sequence_length": 100,
+    "cnn_channels": [32, 64],
+    "cnn_kernel_size": 3,
+    "pooled_lob_levels": 5,
+    "lstm_hidden_size": 128,
+    "lstm_layers": 2,
+    "dropout": 0.2,
+    "num_classes": 3
+  },
+  "training": {
+    "seed": 42,
+    "batch_size": 256,
+    "epochs": 20,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "early_stopping_patience": 5,
+    "device": "auto",
+    "shuffle_training_windows": false
+  },
+  "smoke_test": {
+    "max_train_sequences": 4096,
+    "max_validation_sequences": 1024,
+    "epochs": 1,
+    "batch_size": 128,
+    "seed": 42,
+    "subset_strategy": "Proportional quota by inferred candidate segment; evenly spaced sequence indices within each segment; final selection sorted chronologically."
+  }
+}

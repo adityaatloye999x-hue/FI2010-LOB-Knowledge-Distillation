@@ -1,0 +1,23 @@
+{
+  "status": "frozen",
+  "selected_seed": 123,
+  "best_epoch": 8,
+  "selection_criterion": "highest saved validation macro-F1 across the approved three seeds; validation loss is secondary",
+  "selected_validation_macro_f1": 0.42687322226704844,
+  "seed_validation_macro_f1": {
+    "42": 0.41059722171889984,
+    "123": 0.42687322226704844,
+    "2026": 0.42134985069629644
+  },
+  "source_checkpoint": "/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/seed_123/best_checkpoint.pt",
+  "frozen_checkpoint": "/content/drive/MyDrive/FI2010_Research_ColabSource_93c26cfc/experiments/results/final_teacher_a_optimization_colab_20261215T050816Z/frozen_teacher_a_seed123_epoch8/teacher_a_best_checkpoint.pt",
+  "checkpoint_sha256": "97494e7c65fc3205b8b887ce86f6936262aa9ecd660673fe8aa0450d9cce659e",
+  "dataset_sha256": "a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805",
+  "trainer_source_sha256": "93c26cfc8eb3e696a4d5a6317c2730e157c04b493f19eb5e9bd666695a6d945e",
+  "architecture_config": "architecture_config.json",
+  "training_config": "training_config.json",
+  "metrics": "seed_metrics.json",
+  "classification_report": "classification_report.json",
+  "cf2_test_data_accessed": false,
+  "frozen_utc": "2026-12-20T17:26:34.406736+00:00"
+}
