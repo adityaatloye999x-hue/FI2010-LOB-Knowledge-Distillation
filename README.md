@@ -1,51 +1,44 @@
 # FI-2010 Limit Order Book Research
 
-This repository contains a reproducible research pipeline for comparing prediction quality of a DeepLOB-style Teacher and compact Students on FI-2010, with knowledge distillation and model-only latency work planned as separate stages. Model inference latency is not equivalent to full trading-system latency.
+This repository records an exploratory research pipeline comparing prediction quality and model-only inference latency for a DeepLOB-style Teacher and compact Students on FI-2010. Neural inference latency is not full trading-system latency.
 
 ## Verified research status
 
-- **Teacher A:** the approved three-seed optimization completed on Colab T4. The selected checkpoint is seed 123, epoch 8, with validation macro-F1 0.426873, accuracy 0.587007, and weighted F1 0.537238. The three-seed mean validation macro-F1 was 0.419607 (population SD 0.006758). See [`experiments/final_teacher_a/TEACHER_A_FINAL_STATUS.md`](experiments/final_teacher_a/TEACHER_A_FINAL_STATUS.md).
-- **Student S1:** completed using T=4, alpha=0.5, seed 42, and the saved Teacher A. The Student has 59,923 parameters (Teacher: 369,699), best validation macro-F1 0.350448, accuracy 0.417381, weighted F1 0.418062, and best epoch 11. See [`STUDENT_DISTILLATION_REPORT.md`](experiments/results/first_student_distillation/run_20261221T075601.178670Z/STUDENT_DISTILLATION_REPORT.md).
-- **Controlled ablation:** the resumable S0/S2/S3/S4 runner and S1 reuse path are implemented. S0 is currently running locally on an NVIDIA RTX 4060 Laptop GPU. Its first two saved epochs took 2,331.71 s and 1,205.58 s; best validation macro-F1 remains 0.246201 at epoch 1. This is partial progress, not a completed S0 result. S2-S4 and the aggregate ablation report are pending.
-- **Baselines and loader:** the FI-2010 loader, explicit-segment chronological sequence API, tabular baseline pipeline, configuration, and tests are implemented. Baseline experiments have not been executed as part of this status.
+- **Teacher A:** the approved three-seed run completed on a Colab Tesla T4. Seed 123, epoch 8 was selected by validation macro-F1 (0.426873; accuracy 0.587007; weighted F1 0.537238). Across seeds 42, 123, and 2026, mean macro-F1 was 0.419607 (population SD 0.006758). Details: [`TEACHER_A_FINAL_STATUS.md`](experiments/final_teacher_a/TEACHER_A_FINAL_STATUS.md).
+- **Student ablation:** S0 supervised and S1–S4 distillation settings are complete on the same exploratory validation partition and seed 42. S3 (T=4, alpha=0.2) had the highest Student validation macro-F1 (0.385609), versus 0.350023 for S0. This is a single-seed exploratory result, not statistical evidence. Details: [`STUDENT_ABLATION_REPORT.md`](experiments/results/student_ablation/STUDENT_ABLATION_REPORT.md).
+- **ONNX deployment:** Teacher A, S3, and S0 were exported as FP32 ONNX models and checked against PyTorch outputs on the validation set. See the [deployment report](experiments/deployment/ONNX_DEPLOYMENT_REPORT.md) and [equivalence report](experiments/deployment/ONNX_NUMERICAL_EQUIVALENCE.md).
+- **Native CPU inference:** the C++ ONNX Runtime engine passed batch-1 parity checks and completed five independent benchmark repetitions per model (1,000 warmups and 10,000 measured inferences per repetition). S3 mean latency was 3,325.2 µs versus Teacher A's 12,796.6 µs (3.85× speedup; 74.0% lower mean latency). The benchmark is CPU-only; no CUDA execution provider was available. See [`LATENCY_BENCHMARK_REPORT.md`](experiments/deployment/native/results/LATENCY_BENCHMARK_REPORT.md).
 
-The saved Teacher, Student, and S0 evaluation above is validation-only. CF2 test data has not been used by the Teacher and Student experiments. Do not interpret exploratory validation as official-test performance.
+## Models and experiment setup
 
-## Models and locked Student setup
+Teacher A has 369,699 parameters. Student A has 59,923 parameters and uses a compact CNN-LSTM (convolution channels 16 and 32, one 64-unit LSTM layer). The Student input uses sequence length 100 and 40 features. The controlled ablation shares seed 42, the audited endpoint partition, AdamW settings, and training budget; S0 bypasses Teacher inference, while KD uses the frozen Teacher and `alpha * CE + (1-alpha) * T^2 * KL`. The saved ablation report documents runtime differences and settings.
 
-Teacher A is the existing CNN-LSTM with 369,699 parameters. Student A uses the compact CNN-LSTM with convolution channels (16, 32), one 64-unit LSTM layer, and 59,923 parameters. The Student consumes 100 time steps and 40 input features. Its supervised and KD experiments share seed 42, the audited endpoint partition, AdamW (learning rate 0.0003, weight decay 0.0005), batch size 256, maximum 30 epochs, early-stopping patience 5, and chronological window order.
+## Data attribution and limitations
 
-The completed S1 loss uses `alpha * CE + (1-alpha) * T^2 * KL`, with unweighted cross-entropy, T=4, alpha=0.5, and no scheduler. The planned ablations change only alpha and/or temperature. The runner records CUDA runtime and uses resumable latest checkpoints; the Teacher checkpoint hash and cached training-logit endpoint/hash alignment are verified before reuse.
+The project uses the FI-2010 NoAuction, ZScore, CF_2 training source. The dataset record identifies FI-2010 as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); attribution and source details are recorded in [`docs/dataset_notes.md`](docs/dataset_notes.md). The source matrix has 144 feature rows and five target rows; labels 1/2/3 map to Up/Stationary/Down. The audited training file hash is recorded in the experiment configuration and documentation.
 
-## Dataset and research limitations
-
-The source matrix has 149 rows: 144 input-feature rows and five target rows. Each column is one observation. Raw labels 1, 2, and 3 are encoded as 0, 1, and 2. The audited train matrix has 77,909 observations and SHA-256 `a00007ead37685a33349d3914ed3f652bc5ccc6706aa46677795643825445805`.
-
-For Teacher A and Student work, target source row 145 was used; its mapping to a named prediction horizon is unresolved. The exploratory validation partition uses inferred candidate segment starts, not verified stock/day boundaries. No day-aware validation claim is made. Validation was used for checkpoint selection; no threshold tuning is performed. The Student ablation is a single-seed comparison and cannot support statistically robust claims. The supplied ZScore statistics provenance and exact feature ordering remain research metadata to document carefully.
+Target source row 145 was used, but its mapping to a named horizon in the released file serialization remains unresolved. The exploratory validation partition uses inferred candidate segment starts, not verified stock/day boundaries; no day-aware validation claim is made. Validation determined checkpoint selection. The student comparison uses one seed. No CF2 test data was accessed for these reported experiments. The supplied ZScore statistics provenance and exact feature-index ordering remain unresolved.
 
 ## Reproducibility and artifact policy
 
-See [`docs/reproducibility.md`](docs/reproducibility.md) for source hashes, saved settings, run commands, and artifact checks. Dataset files, virtual environments, caches, checkpoints, predictions, and temporary downloads are local-only and ignored by Git. Small source, configuration, metrics, and reports may be committed. Do not add CF2 test data, raw datasets, credentials, or incomplete checkpoints.
+See [`docs/reproducibility.md`](docs/reproducibility.md) for source hashes, configurations, environment notes, and run commands. Raw datasets, credentials, local environments, caches, build products, and the ONNX Runtime SDK are excluded from Git. The small exported ONNX models and benchmark results are tracked; the SDK and native binaries are not.
 
 ## Project layout
 
 ```text
-baseline_pipeline/                Tabular baseline implementation
-configs/                          Baseline configuration
-docs/                             Dataset and reproducibility notes
-experiments/final_teacher_a/      Teacher trainer and Colab notebook
-experiments/results/first_student_distillation/
-                                  Student trainer and completed S1 report
-experiments/results/student_ablation/
-                                  Resumable ablation runner and live local artifacts
-scripts/                          Experiment entry points and GPU utilities
-tests/                            Loader and baseline tests
+baseline_pipeline/                 Baseline implementation
+configs/                           Baseline configuration
+docs/                              Dataset attribution and reproducibility notes
+experiments/final_teacher_a/       Teacher trainer, notebook, and results report
+experiments/results/               Student distillation and ablation reports
+experiments/deployment/            ONNX exports, verification, and deployment reports
+experiments/deployment/native/     C++ engine, benchmark scripts, and CPU results
+tests/                             Loader and baseline tests
 ```
 
-## Next milestones
+## Remaining milestones
 
-1. Finish S0 and verify its persistent artifacts.
-2. Run S2, S3, and S4 once each, reusing S1 and verified frozen-Teacher logits.
-3. Generate and review `STUDENT_ABLATION_REPORT.md` and comparison plots from completed artifacts.
-4. Freeze the best Student candidate only after the controlled comparison is complete.
-5. Separately review Student quality, then begin ONNX export and C++ model-only benchmarks. Do not claim system-level HFT latency from inference-only measurements.
+1. Resolve row-to-horizon and feature-index semantics from authoritative sources before making those claims.
+2. Validate the exploratory findings with an appropriate independent or day-aware protocol once reliable boundaries are available.
+3. Consider additional seeds and an ONNX Runtime CUDA benchmark when a compatible provider is available.
+4. Treat end-to-end preprocessing and system latency as separate future measurements; do not infer exchange-grade performance from model-only timing.
