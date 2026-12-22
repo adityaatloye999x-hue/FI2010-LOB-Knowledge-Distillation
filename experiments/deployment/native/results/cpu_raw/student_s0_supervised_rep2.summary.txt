@@ -1,0 +1,19 @@
+student_s0_supervised repetition 1/1 complete; p50_us=3148.2 p99_us=4735.52
+model_id,student_s0_supervised
+provider,CPUExecutionProvider
+onnxruntime_version,1.32.0
+batch_size,1
+precision,FP32
+threads,1
+warmup_iterations_per_repetition,1000
+measured_iterations_per_repetition,10000
+repetitions,1
+mean_us,3225.854870
+median_us,3148.200000
+p95_us,4093.850000
+p99_us,4735.522000
+p999_us,7946.679600
+stddev_us,620.758151
+throughput_predictions_per_second,309.995347
+reference_max_abs_logit_error,0.000000
+prediction_match,1

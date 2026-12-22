@@ -16,7 +16,9 @@ The export is FP32 ONNX opset 17. Input is `(batch, 100, 40)` and logits output 
 
 ## Native C++ ONNX Runtime prerequisites
 
-For a later C++ inference executable, install the ONNX Runtime C/C++ package matching the target operating system, architecture, compiler ABI, and execution provider. The program needs the ONNX Runtime C++ headers and library, a C++17 compiler, and a runtime loader path that can find the matching shared library (`onnxruntime.dll` on Windows, `libonnxruntime.so` on Linux). CPU inference uses the CPU execution provider. CUDA inference requires a CUDA-enabled ONNX Runtime build whose CUDA/cuDNN versions match the installed driver/runtime. Record provider, library version, compiler, precision, thread count, and batch size in any later benchmark. No C++ latency results are claimed here.
+The native CPU benchmark uses the official ONNX Runtime C/C++ package matching the OS and architecture, a C++17 compiler and a runtime loader path for `onnxruntime.dll` on Windows. CUDA inference requires a CUDA-enabled ONNX Runtime build matching the installed CUDA/cuDNN runtime. The measured CPU results use ONNX Runtime 1.32.0, MSVC 19.50, FP32 and batch size 1; no CUDA provider was available, so no GPU latency is claimed.
+
+Native C++ batch-1 results are available in [`native/results/LATENCY_BENCHMARK_REPORT.md`](native/results/LATENCY_BENCHMARK_REPORT.md). The CPU benchmark used five independent runs per model; no CUDA execution provider was available, so no GPU latency is reported.
 
 ## Integrity and limitations
 

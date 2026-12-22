@@ -1,0 +1,58 @@
+{
+  "runtime_version": "1.32.0",
+  "provider": "CPUExecutionProvider",
+  "models": [
+    {
+      "model_id": "teacher_a_seed123_epoch8",
+      "logits": [
+        -0.9296837449073792,
+        0.7340373992919922,
+        -0.1921999156475067
+      ],
+      "predicted_class_index": 1,
+      "python_onnxruntime_version": "1.32.0",
+      "provider": "CPUExecutionProvider",
+      "input_shape": [
+        1,
+        100,
+        40
+      ],
+      "reference_file": "teacher_a_seed123_epoch8_logits.csv"
+    },
+    {
+      "model_id": "student_s3_distilled",
+      "logits": [
+        -0.9203382730484009,
+        0.09852331876754761,
+        0.7727276682853699
+      ],
+      "predicted_class_index": 2,
+      "python_onnxruntime_version": "1.32.0",
+      "provider": "CPUExecutionProvider",
+      "input_shape": [
+        1,
+        100,
+        40
+      ],
+      "reference_file": "student_s3_distilled_logits.csv"
+    },
+    {
+      "model_id": "student_s0_supervised",
+      "logits": [
+        -1.6200127601623535,
+        0.16323812305927277,
+        1.4554781913757324
+      ],
+      "predicted_class_index": 2,
+      "python_onnxruntime_version": "1.32.0",
+      "provider": "CPUExecutionProvider",
+      "input_shape": [
+        1,
+        100,
+        40
+      ],
+      "reference_file": "student_s0_supervised_logits.csv"
+    }
+  ],
+  "input_path": "experiments/deployment/benchmark_inputs/validation_window_batch1.csv"
+}

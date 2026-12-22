@@ -1,0 +1,22 @@
+{
+  "source": "Microsoft.ML.OnnxRuntime NuGet package 1.32.0 (official NuGet flat container)",
+  "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.32.0/microsoft.ml.onnxruntime.1.32.0.nupkg",
+  "package_bytes": 184391411,
+  "package_sha256": "a9150bc2992cbbb6722070da9910e1ffa989a8bfc67bdd5bb8e745ca755641db",
+  "nuget_catalog_sha512_base64": "fj2P9s5o2s5MvwwdDiCF4frwXUJed1gLh1wb0igCUnonbrvfoHMtaj9atgYbBflcQtE3FQ6zGv/s75FQEsQ==",
+  "nuget_catalog_hash_verified": true,
+  "sdk_version": "1.32.0",
+  "sdk_dll_product_version": "1.32.0.20261112.3.fab30a4",
+  "files": {
+    "onnxruntime.dll": "348c3d29d6995eee37e3451825eaddb7ea7400be3afda6ca2286b12bc775f042",
+    "onnxruntime.lib": "3bb2e100e5b0ca0c660997ab6ae1670ff3ddf51a30182f6c1f43a57fe4fde55d",
+    "onnxruntime_providers_shared.dll": "6caf57ac07c9cf72fb4e73c5bb0fe156f02dd60bbbd7385530c9a5654f10f950",
+    "onnxruntime_cxx_api.h": "e38b0e509623a5992399f723a32157b942c063a6b89494dfe4e523522fbdc275",
+    "onnxruntime_c_api.h": "46b146f79b611682cff95e000a3f9b58983e7a915687159e12d0e9a29f0d948c"
+  },
+  "cmake_version": "4.2.3-msvc3",
+  "compiler": "MSVC 19.50.35728 x64",
+  "build_configuration": "Release",
+  "build_verified": true,
+  "cf2_test_data_accessed": false
+}

@@ -1,0 +1,19 @@
+teacher_a_seed123_epoch8 repetition 1/1 complete; p50_us=13861.3 p99_us=16528.8
+model_id,teacher_a_seed123_epoch8
+provider,CPUExecutionProvider
+onnxruntime_version,1.32.0
+batch_size,1
+precision,FP32
+threads,1
+warmup_iterations_per_repetition,1000
+measured_iterations_per_repetition,10000
+repetitions,1
+mean_us,13707.750910
+median_us,13861.300000
+p95_us,15461.140000
+p99_us,16528.765000
+p999_us,23202.346900
+stddev_us,1590.793757
+throughput_predictions_per_second,72.951428
+reference_max_abs_logit_error,0.000000
+prediction_match,1

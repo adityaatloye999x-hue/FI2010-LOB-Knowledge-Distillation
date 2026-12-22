@@ -1,0 +1,19 @@
+student_s3_distilled repetition 1/1 complete; p50_us=3244.8 p99_us=4618.26
+model_id,student_s3_distilled
+provider,CPUExecutionProvider
+onnxruntime_version,1.32.0
+batch_size,1
+precision,FP32
+threads,1
+warmup_iterations_per_repetition,1000
+measured_iterations_per_repetition,10000
+repetitions,1
+mean_us,3270.003510
+median_us,3244.800000
+p95_us,4144.010000
+p99_us,4618.262000
+p999_us,5976.053200
+stddev_us,586.132544
+throughput_predictions_per_second,305.810069
+reference_max_abs_logit_error,0.000000
+prediction_match,1

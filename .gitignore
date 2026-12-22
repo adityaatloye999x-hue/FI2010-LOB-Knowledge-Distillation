@@ -80,3 +80,7 @@ secrets.json
 kaggle.json
 token.json
 *.token
+
+# Native ONNX Runtime SDK and local build products (never publish)
+/experiments/deployment/native/vendor/
+/experiments/deployment/native/build/
